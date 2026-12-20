@@ -1,0 +1,19 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# Build artifacts
+*.o
+*.obj
+*.exe
+*.class
+*.out
+*.jar
+__pycache__/
+node_modules/
+target/
