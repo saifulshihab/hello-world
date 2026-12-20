@@ -18,6 +18,8 @@ ASSETS_DIR = WEBSITE_DIR / "assets"
 OUTPUT_DIR = ROOT / "_site"
 
 REPO_URL = "https://github.com/saifulshihab/hello-world"
+AUTHOR_NAME = "Saiful Islam (Shihab)"
+AUTHOR_URL = "https://github.com/saifulshihab"
 SITE_BASE = "/hello-world"  # GitHub Pages project path (change if the repo is renamed)
 NON_LANGUAGE_DIRS = {"scripts", "_website"}
 REQUIRED_SECTIONS = ("Hello, World!", "What you can build", "Good to know", "Links")
@@ -117,6 +119,14 @@ def load_language(lang_dir: Path) -> Language:
             f"{lang_dir.name}/README.md: linked source file not found: {file_href}"
         )
 
+    # READMEs separate multiple links with "·"; render each link as its own pill.
+    link_items = []
+    for item in bullet_items(sections["Links"]):
+        for part in item.split("·"):
+            part = part.strip()
+            if part:
+                link_items.append(part)
+
     return Language(
         slug=lang_dir.name,
         name=name or lang_dir.name,
@@ -128,7 +138,7 @@ def load_language(lang_dir: Path) -> Language:
         run_markdown=run_match.group(1).strip(),
         build_items=bullet_items(sections["What you can build"]),
         good_items=bullet_items(sections["Good to know"]),
-        link_items=bullet_items(sections["Links"]),
+        link_items=link_items,
     )
 
 
@@ -239,6 +249,8 @@ def build() -> int:
             root=root,
             home=home,
             repo_url=REPO_URL,
+            author_name=html.escape(AUTHOR_NAME),
+            author_url=AUTHOR_URL,
             count=count,
             content=content,
         )
