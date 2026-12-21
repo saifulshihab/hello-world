@@ -355,11 +355,14 @@ def minify_css(css: str) -> str:
     return css.replace(";}", "}").strip() + "\n"
 
 
-def write_hashed(directory: Path, stem: str, suffix: str, text: str) -> str:
-    """Write text as stem.<hash>.suffix so browsers refetch it whenever it changes."""
-    digest = hashlib.sha256(text.encode("utf-8")).hexdigest()[:10]
-    name = f"{stem}.{digest}.{suffix}"
-    (directory / name).write_text(text, encoding="utf-8")
+def write_hashed(directory: Path, stem: str, suffix: str, data: str | bytes) -> str:
+    """Write data as stem.<hash>.suffix so browsers refetch it whenever it changes.
+
+    Favicons need this most: browsers keep them in a separate, long-lived cache.
+    """
+    raw = data.encode("utf-8") if isinstance(data, str) else data
+    name = f"{stem}.{hashlib.sha256(raw).hexdigest()[:10]}.{suffix}"
+    (directory / name).write_bytes(raw)
     return name
 
 
@@ -391,7 +394,20 @@ def build() -> int:
     OUTPUT_DIR.mkdir(parents=True)
     assets_out = OUTPUT_DIR / "assets"
     shutil.copytree(
-        ASSETS_DIR, assets_out, ignore=shutil.ignore_patterns("style.css", "app.js")
+        ASSETS_DIR,
+        assets_out,
+        ignore=shutil.ignore_patterns(
+            "style.css", "app.js", "favicon.svg", "apple-touch-icon.png"
+        ),
+    )
+    favicon_file = write_hashed(
+        assets_out, "favicon", "svg", (ASSETS_DIR / "favicon.svg").read_bytes()
+    )
+    touch_icon_file = write_hashed(
+        assets_out,
+        "apple-touch-icon",
+        "png",
+        (ASSETS_DIR / "apple-touch-icon.png").read_bytes(),
     )
     css_file = write_hashed(
         assets_out,
@@ -438,6 +454,8 @@ def build() -> int:
             og_image=og_image,
             css_file=css_file,
             js_file=js_file,
+            favicon_file=favicon_file,
+            touch_icon_file=touch_icon_file,
             json_ld=ld,
             root=root,
             home=home,
