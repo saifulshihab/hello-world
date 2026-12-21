@@ -10,6 +10,12 @@ print("Hello, World!")
 
 **File:** [`hello.lua`](hello.lua) · **Run:** `lua hello.lua`
 
+## How it works
+
+- `print` writes its arguments separated by tabs and ends with a line break.
+- Lua lets you drop the parentheses when the only argument is a string literal, so `print "Hello, World!"` also works.
+- `lua hello.lua` runs the file with the standard Lua interpreter.
+
 ## What you can build
 
 - **Game scripting** — Roblox, World of Warcraft addons, LÖVE

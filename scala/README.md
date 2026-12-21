@@ -12,6 +12,14 @@ object Hello extends App {
 
 **File:** [`Hello.scala`](Hello.scala) · **Run:** `scala Hello.scala`
 
+## How it works
+
+- `object Hello` defines a singleton: a class with exactly one instance, created automatically.
+- `extends App` turns the body of the object into the program, so it needs no `main` method.
+- `println` prints the text and a line break.
+- In Scala 3 the shorter style is `@main def hello() = println("Hello, World!")`.
+- `scala Hello.scala` compiles and runs the file. Since Scala 3.5 the `scala` command is Scala CLI, which handles single files like this.
+
 ## What you can build
 
 - **Big data processing** — Apache Spark, Flink, Kafka Streams

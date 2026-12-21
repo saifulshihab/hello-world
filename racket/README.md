@@ -11,6 +11,12 @@ Modern, multi-paradigm dialect of Scheme/Lisp known for language-oriented progra
 
 **File:** [`hello.rkt`](hello.rkt) · **Run:** `racket hello.rkt`
 
+## How it works
+
+- `#lang racket` on the first line chooses the language for the file. Racket can host many languages, and this line says to use the main Racket language.
+- `displayln` writes the value followed by a line break. `display` would leave out the line break.
+- `racket hello.rkt` runs the module. `raco exe hello.rkt` builds a standalone executable.
+
 ## What you can build
 
 - **Programming languages & DSLs** — `#lang` makes building new languages easy

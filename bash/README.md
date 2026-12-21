@@ -11,6 +11,12 @@ echo "Hello, World!"
 
 **File:** [`hello.sh`](hello.sh) · **Run:** `bash hello.sh`
 
+## How it works
+
+- `#!/usr/bin/env bash` is the shebang line. If you make the file executable (`chmod +x hello.sh`) and run `./hello.sh`, the system uses it to find Bash. With `bash hello.sh` it is just a comment.
+- `echo` is a Bash built-in that prints its arguments followed by a line break.
+- The double quotes keep the text together as one argument. The `!` is safe here because history expansion only happens in interactive shells, not in scripts.
+
 ## What you can build
 
 - **Shell scripts & automation** — backups, deployments, cron jobs

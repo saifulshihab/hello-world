@@ -10,6 +10,12 @@ cat("Hello, World!\n")
 
 **File:** [`hello.R`](hello.R) · **Run:** `Rscript hello.R`
 
+## How it works
+
+- `cat` writes text as it is, without quotes and without a line break, so the string ends with `\n`.
+- `print("Hello, World!")` would show `[1] "Hello, World!"`: R's printed form of a value, with an index and quotes.
+- `Rscript hello.R` runs the file without opening the interactive R console.
+
 ## What you can build
 
 - **Statistical analysis** — hypothesis testing, modeling, biostatistics

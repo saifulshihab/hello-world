@@ -10,6 +10,14 @@ Stack-based, extensible language used in embedded systems and famously in spacef
 
 **File:** [`hello.fs`](hello.fs) · **Run:** `gforth hello.fs`
 
+## How it works
+
+- Forth reads its input as words separated by spaces and runs each one as it arrives.
+- `.(` prints everything up to the closing `)` straight away. The space after `.(` matters, because `.(` is a word of its own.
+- `CR` prints a line break.
+- `bye` exits Gforth. Without it, Gforth would run the file and then stay open at its interactive prompt.
+- Forth words are case-insensitive in Gforth, so `cr` and `CR` are the same word.
+
 ## What you can build
 
 - **Embedded & firmware** — tiny footprint, bootloaders, hardware bring-up

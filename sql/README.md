@@ -10,6 +10,14 @@ SELECT 'Hello, World!' AS greeting;
 
 **File:** [`hello.sql`](hello.sql) · **Run:** `sqlite3 :memory: < hello.sql`
 
+## How it works
+
+- `SELECT` normally reads from a table, but without `FROM` it simply evaluates the expression and returns one row.
+- `'Hello, World!'` is a string literal. SQL strings use single quotes; double quotes are for names such as columns.
+- `AS greeting` names the result column.
+- `sqlite3 :memory:` opens a temporary in-memory database, and `< hello.sql` feeds it the file. SQLite prints the result row without column headers by default, so you see just the text.
+- Most databases accept this statement as it is. Older versions of Oracle need `FROM dual` at the end.
+
 ## What you can build
 
 - **Database queries & reports** — SELECT, joins, aggregations

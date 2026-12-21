@@ -13,6 +13,13 @@ main :-
 
 **File:** [`hello.pl`](hello.pl) · **Run:** `swipl hello.pl`
 
+## How it works
+
+- A Prolog program is a set of facts and rules. `main :- writeln('Hello, World!').` is a rule: `main` succeeds if printing the text succeeds.
+- `writeln` writes a term followed by a line break. Single quotes make the text an atom, Prolog's name-like constant.
+- `:- initialization(main, main).` is a directive that runs when the file loads. It calls `main` as the program's entry point and exits when it finishes.
+- `swipl hello.pl` loads and runs the file with SWI-Prolog.
+
 ## What you can build
 
 - **Expert systems & rule engines** — knowledge representation, decision logic

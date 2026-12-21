@@ -10,6 +10,12 @@ print("Hello, World!")
 
 **File:** [`hello.py`](hello.py) · **Run:** `python hello.py`
 
+## How it works
+
+- `print` writes its arguments to standard output and adds a line break at the end. You can change that ending with `end`, as in `print("Hello", end="")`.
+- Python runs a file from top to bottom, so a script needs no `main` function.
+- `python hello.py` runs the file. On some systems the command is `python3`, or `py` on Windows.
+
 ## What you can build
 
 - **Web apps & APIs** — Django, Flask, FastAPI

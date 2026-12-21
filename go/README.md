@@ -16,6 +16,13 @@ func main() {
 
 **File:** [`hello.go`](hello.go) · **Run:** `go run hello.go`
 
+## How it works
+
+- `package main` together with `func main()` tells Go to build an executable program rather than a library.
+- `import "fmt"` brings in the standard formatting package.
+- `fmt.Println` prints its arguments and a line break. Names starting with a capital letter, like `Println`, are exported from their package.
+- `go run hello.go` compiles the program to a temporary executable and runs it. `go build hello.go` keeps the executable.
+
 ## What you can build
 
 - **Cloud & network services** — Docker, Kubernetes, Terraform

@@ -797,6 +797,10 @@ h1 {
   text-underline-offset: 0.18em;
 }
 
+.how-list li {
+  color: var(--text);
+}
+
 .feature-list strong {
   color: var(--text);
   font-weight: 600;

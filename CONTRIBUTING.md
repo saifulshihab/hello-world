@@ -8,6 +8,7 @@ Thanks for helping grow the collection!
 2. Add one minimal source file. Use the idiomatic filename if the language requires it (e.g. `Hello.java`, `Program.cs`, `hello.erl`); otherwise `hello.<ext>`.
 3. Add a `README.md` to the folder using the standard template (see [`python/README.md`](python/README.md) and [`brainfuck/README.md`](brainfuck/README.md) for an esoteric example). Required headings:
    - `## Hello, World!` — the code, a link to the source file, and the run command (`**File:**` / `**Run:**`)
+   - `## How it works` — a short bullet list explaining what each line does and how the run command works
    - `## What you can build` — concrete domains, tools, or projects
    - `## Good to know` — paradigm, typing, toolchain, and what the language is known for
    - `## Links` — official site and documentation

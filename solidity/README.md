@@ -19,6 +19,14 @@ contract HelloWorld {
 
 **File:** [`hello.sol`](hello.sol) · **Run:** `solc hello.sol` (emits a `Greeting` event)
 
+## How it works
+
+- Solidity programs are smart contracts that run on Ethereum and compatible blockchains. A contract cannot print, so it emits an event instead, which is recorded in the transaction log.
+- `// SPDX-License-Identifier: MIT` states the license. The compiler warns if this line is missing.
+- `pragma solidity ^0.8.0;` says which compiler versions the code works with: 0.8.0 and later 0.8 releases.
+- `event Greeting(string message);` declares the event, and `emit Greeting("Hello, World!");` records it whenever someone calls `hello()`. `external` means it can be called from outside the contract.
+- `solc hello.sol` only compiles and checks the contract. Add `--bin --abi` to see the compiled output. To actually call `hello()`, deploy the contract to a test chain, for example with Remix, Hardhat or Foundry.
+
 ## What you can build
 
 - **Smart contracts & tokens** — ERC-20, ERC-721 NFTs, DAOs

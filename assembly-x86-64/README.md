@@ -26,6 +26,15 @@ _start:
 
 **File:** [`hello.asm`](hello.asm) · **Run:** `nasm -f elf64 hello.asm && ld hello.o -o hello && ./hello`
 
+## How it works
+
+- `section .data` holds the bytes of the message. `db` stores the text followed by `10`, the code for a line break.
+- `len equ $ - msg` works out the message length when the file is assembled: `$` is the current address, so the difference is the number of bytes.
+- `section .text` holds the code, and `global _start` exports the entry point the linker looks for.
+- On Linux x86-64 you ask the kernel for a service by putting its number in `rax` and its arguments in `rdi`, `rsi` and `rdx`, then running `syscall`. Number 1 is `write`: file descriptor 1 (standard output), the message address and its length.
+- Number 60 is `exit`. `xor rdi, rdi` sets the exit status to 0, a short way to write zero into a register.
+- `nasm -f elf64` turns the source into an object file, and `ld` links it into an executable. No C library is involved.
+
 ## What you can build
 
 - **Operating system kernels & bootloaders**

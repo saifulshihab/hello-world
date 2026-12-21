@@ -12,6 +12,13 @@ void main() {
 
 **File:** [`hello.vala`](hello.vala) · **Run:** `valac hello.vala && ./hello`
 
+## How it works
+
+- `void main()` is the entry point.
+- `stdout.printf` writes formatted text the way C's `printf` does, so the line break is written as `\n`. `print("Hello, World!\n")` is a shorter alternative.
+- Vala compiles to C code that uses the GObject type system, then to a native executable.
+- `valac hello.vala` does both steps and produces an executable called `hello`.
+
 ## What you can build
 
 - **GNOME & GTK apps** — native Linux desktop software

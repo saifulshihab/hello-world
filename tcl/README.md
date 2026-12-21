@@ -10,6 +10,13 @@ puts "Hello, World!"
 
 **File:** [`hello.tcl`](hello.tcl) · **Run:** `tclsh hello.tcl`
 
+## How it works
+
+- In Tcl everything is a command followed by its arguments, separated by spaces.
+- `puts` writes its argument to standard output followed by a line break.
+- The double quotes group `Hello, World!` into a single argument.
+- `tclsh hello.tcl` runs the file with the Tcl shell.
+
 ## What you can build
 
 - **GUI apps** — Tk toolkit for desktop tools and test harnesses

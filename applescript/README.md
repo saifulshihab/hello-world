@@ -10,6 +10,13 @@ return "Hello, World!"
 
 **File:** [`hello.applescript`](hello.applescript) · **Run:** `osascript hello.applescript`
 
+## How it works
+
+- The whole script is one statement. `return` hands the text back as the script's result.
+- `osascript` runs the script and prints its result to the terminal, so the returned text is what you see.
+- In Script Editor you would see the same text in the Result pane instead. To show it in a window, use `display dialog "Hello, World!"`.
+- AppleScript only runs on macOS.
+
 ## What you can build
 
 - **macOS automation** — Finder, Mail, Safari, System Events

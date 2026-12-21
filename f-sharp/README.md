@@ -10,6 +10,12 @@ printfn "Hello, World!"
 
 **File:** [`hello.fsx`](hello.fsx) · **Run:** `dotnet fsi hello.fsx`
 
+## How it works
+
+- `printfn` prints formatted text followed by a line break. The format string is checked at compile time, so a placeholder like `%d` given text is a compile error, not a runtime surprise.
+- The `.fsx` extension marks an F# script. Scripts need no `main` function or project file.
+- `dotnet fsi hello.fsx` runs the script with F# Interactive, which ships with the .NET SDK.
+
 ## What you can build
 
 - **Data science & analytics** — F# Interactive, Deedle, FSharp.Data

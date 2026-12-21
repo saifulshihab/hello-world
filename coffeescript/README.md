@@ -10,6 +10,12 @@ console.log "Hello, World!"
 
 **File:** [`hello.coffee`](hello.coffee) · **Run:** `coffee hello.coffee`
 
+## How it works
+
+- CoffeeScript compiles to JavaScript, so `console.log` is the same function you would call in Node.js.
+- Parentheses are optional when a call has arguments: `console.log "Hello, World!"` becomes `console.log("Hello, World!");` in the generated JavaScript.
+- `coffee hello.coffee` compiles the file in memory and runs it with Node.js. `coffee -c hello.coffee` writes the JavaScript to `hello.js` instead.
+
 ## What you can build
 
 - **Web front-ends** — compiles to JavaScript for browsers

@@ -17,6 +17,14 @@ int main(void) {
 
 **File:** [`hello.m`](hello.m) · **Run:** `clang -framework Foundation hello.m -o hello && ./hello` (macOS)
 
+## How it works
+
+- `#import` works like C's `#include` but never includes the same file twice. `Foundation` is Apple's base framework, which provides `NSLog` and `NSString`.
+- `int main(void)` is the same entry point as in C, since Objective-C is a superset of C.
+- `@autoreleasepool { ... }` sets up memory management for the objects created inside the block.
+- `@"Hello, World!"` is an `NSString` literal. `NSLog` writes it to standard error, with a timestamp and the program name in front, so the output is not just the bare text.
+- `clang -framework Foundation` compiles the file and links it against Foundation. This works on macOS.
+
 ## What you can build
 
 - **macOS & iOS apps** — AppKit, UIKit (legacy and mixed codebases)

@@ -14,6 +14,13 @@ pub fn main() void {
 
 **File:** [`hello.zig`](hello.zig) · **Run:** `zig run hello.zig`
 
+## How it works
+
+- `const std = @import("std");` imports the standard library. Names starting with `@` are built-in functions of the compiler.
+- `pub fn main() void` is the public entry point. `void` means it returns nothing.
+- `std.debug.print` writes formatted text to standard error, which still shows in the terminal. `.{}` is an empty list of format arguments, since the text has no placeholders.
+- `zig run hello.zig` compiles and runs the file. `zig build-exe hello.zig` builds an executable.
+
 ## What you can build
 
 - **Systems & embedded software** — kernels, firmware, OS components

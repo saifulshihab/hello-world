@@ -10,6 +10,12 @@ Standardized dialect of Lisp, homoiconic and multi-paradigm, known for interacti
 
 **File:** [`hello.lisp`](hello.lisp) · **Run:** `sbcl --script hello.lisp`
 
+## How it works
+
+- `format` is Common Lisp's formatted-output function. Its first argument, `t`, sends the output to standard output.
+- `~%` inside the string is a format directive that prints a line break.
+- `sbcl --script` runs the file with Steel Bank Common Lisp and exits when it reaches the end, without opening the interactive prompt or printing a banner.
+
 ## What you can build
 
 - **AI & symbolic computing** — expert systems, planning, NLP research

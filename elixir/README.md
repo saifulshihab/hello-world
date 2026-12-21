@@ -10,6 +10,13 @@ IO.puts("Hello, World!")
 
 **File:** [`hello.exs`](hello.exs) · **Run:** `elixir hello.exs`
 
+## How it works
+
+- `IO.puts` calls the `puts` function from the `IO` module, which writes the text and a line break.
+- Parentheses are optional, so `IO.puts "Hello, World!"` works too.
+- The `.exs` extension marks a script that is compiled in memory and run. Files ending in `.ex` are compiled to bytecode files, usually as part of a project.
+- `elixir hello.exs` starts the BEAM, the Erlang virtual machine that Elixir runs on, and runs the script.
+
 ## What you can build
 
 - **Realtime & distributed systems** — Phoenix LiveView, WebSockets, presence

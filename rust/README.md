@@ -12,6 +12,13 @@ fn main() {
 
 **File:** [`hello.rs`](hello.rs) · **Run:** `rustc hello.rs -o hello && ./hello`
 
+## How it works
+
+- `fn main()` is the entry point of every Rust program.
+- `println!` ends with `!` because it is a macro, not a function. The compiler checks the format string and its arguments while compiling.
+- Statements end with a semicolon.
+- `rustc hello.rs` compiles the single file. Real projects usually use Cargo: `cargo new hello` creates a project and `cargo run` builds and runs it.
+
 ## What you can build
 
 - **Systems & embedded software** — OS components, firmware, drivers

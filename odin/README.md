@@ -16,6 +16,14 @@ main :: proc() {
 
 **File:** [`hello.odin`](hello.odin) · **Run:** `odin run hello.odin -file`
 
+## How it works
+
+- `package main` names the package. Odin builds an executable from the package that defines `main`.
+- `import "core:fmt"` brings in the formatting package from the `core` library collection that ships with Odin.
+- `main :: proc() { ... }` declares `main` as a constant whose value is a procedure. `::` marks a compile-time constant in Odin.
+- `fmt.println` prints its arguments and a line break.
+- `odin run hello.odin -file` builds and runs a single file. Without `-file`, Odin expects a directory containing a package.
+
 ## What you can build
 
 - **Games & graphics** — custom engines, raylib/sokol bindings

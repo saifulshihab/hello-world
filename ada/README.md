@@ -15,6 +15,14 @@ end Hello;
 
 **File:** [`hello.adb`](hello.adb) · **Run:** `gnatmake hello.adb && ./hello`
 
+## How it works
+
+- `with Ada.Text_IO;` makes the standard text input/output package available to this file.
+- `procedure Hello is ... begin ... end Hello;` defines the main program. Ada repeats the name after `end` so the compiler can check that blocks close where you meant them to.
+- `Ada.Text_IO.Put_Line` writes the string and then a line break. Every statement ends with a semicolon.
+- GNAT expects the file name to match the unit name in lowercase, which is why the file is `hello.adb`.
+- `gnatmake` compiles, binds and links in one step, producing an executable called `hello`.
+
 ## What you can build
 
 - **Safety-critical systems** — avionics, rail, medical devices

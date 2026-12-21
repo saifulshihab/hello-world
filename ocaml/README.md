@@ -10,6 +10,12 @@ print_endline "Hello, World!"
 
 **File:** [`hello.ml`](hello.ml) · **Run:** `ocaml hello.ml`
 
+## How it works
+
+- `print_endline` prints a string followed by a line break.
+- OCaml calls functions without parentheses: the argument just follows the function name.
+- `ocaml hello.ml` runs the file with the interpreter. `ocamlopt hello.ml -o hello` compiles it to a native executable.
+
 ## What you can build
 
 - **Compilers & formal verification** — Coq/Rocq, Frama-C, static analyzers

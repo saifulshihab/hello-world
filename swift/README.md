@@ -10,6 +10,12 @@ print("Hello, World!")
 
 **File:** [`hello.swift`](hello.swift) · **Run:** `swift hello.swift`
 
+## How it works
+
+- `print` writes the text and a line break.
+- Swift allows code at the top level of a script, so no `main` function is needed.
+- `swift hello.swift` compiles and runs the file in one step. `swiftc hello.swift -o hello` builds an executable instead.
+
 ## What you can build
 
 - **iOS, macOS, watchOS, tvOS apps** — SwiftUI, UIKit, AppKit

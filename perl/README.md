@@ -14,6 +14,13 @@ print "Hello, World!\n";
 
 **File:** [`hello.pl`](hello.pl) · **Run:** `perl hello.pl`
 
+## How it works
+
+- `#!/usr/bin/env perl` lets you run the file directly as `./hello.pl` after making it executable.
+- `use strict;` makes Perl reject undeclared variables and other risky constructs. `use warnings;` turns on warnings. Neither changes this program, but both are good habits.
+- `print` does not add a line break, so the string ends with `\n`. Escapes like `\n` only work inside double quotes.
+- `perl hello.pl` runs the file.
+
 ## What you can build
 
 - **Text processing & regex** — log parsing, report generation

@@ -12,6 +12,13 @@ fn main() {
 
 **File:** [`hello.v`](hello.v) · **Run:** `v run hello.v`
 
+## How it works
+
+- `fn main()` is the entry point.
+- `println` prints the text and a line break.
+- V style uses single quotes for strings, though double quotes work as well.
+- `v run hello.v` compiles the file (through C) and runs it. `v hello.v` builds an executable.
+
 ## What you can build
 
 - **CLI tools & web services** — vweb, single-binary builds

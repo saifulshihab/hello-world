@@ -11,6 +11,13 @@ Minimalist Lisp dialect (standardized as R5RS/R7RS) known for its elegance, tail
 
 **File:** [`hello.scm`](hello.scm) · **Run:** `guile hello.scm`
 
+## How it works
+
+- `display` writes a value in human-readable form, so the string appears without its quotes.
+- `display` does not add a line break, so `(newline)` prints one.
+- Each expression is in parentheses, with the procedure first and its arguments after it.
+- `guile hello.scm` runs the file with GNU Guile, a Scheme implementation. Guile may print notes about compiling the file the first time; those go to standard error.
+
 ## What you can build
 
 - **Interpreters & language research** — tiny cores, macro systems

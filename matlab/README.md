@@ -10,6 +10,13 @@ disp('Hello, World!')
 
 **File:** [`hello.m`](hello.m) · **Run:** `matlab -batch "hello"` (Octave: `octave hello.m`)
 
+## How it works
+
+- `disp` displays a value without printing the variable name in front of it.
+- Single quotes create a character array. Double quotes create a string object; `disp` prints both the same way.
+- With no semicolon at the end, MATLAB would echo the result of an assignment. `disp` prints either way.
+- `matlab -batch "hello"` runs the script named `hello` from the current folder without opening the desktop, then exits. GNU Octave runs the same file with `octave hello.m`.
+
 ## What you can build
 
 - **Numerical analysis & simulations** — matrices, signal processing, control systems

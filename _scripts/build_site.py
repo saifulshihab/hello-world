@@ -33,7 +33,13 @@ AUTHOR_URL = "https://github.com/saifulshihab"
 # Paste the content value of Google Search Console's HTML-tag verification here.
 GOOGLE_SITE_VERIFICATION = ""
 OG_IMAGE = "assets/og-image.png"  # 1200x630 social preview, relative to SITE_URL
-REQUIRED_SECTIONS = ("Hello, World!", "What you can build", "Good to know", "Links")
+REQUIRED_SECTIONS = (
+    "Hello, World!",
+    "How it works",
+    "What you can build",
+    "Good to know",
+    "Links",
+)
 
 # Map README code-fence tags to Pygments lexer aliases where they differ.
 LEXER_ALIASES = {
@@ -96,6 +102,7 @@ class Language:
     file_label: str
     file_href: str
     run_markdown: str
+    how_markdown: str
     build_items: list[str]
     good_items: list[str]
     link_items: list[str]
@@ -181,6 +188,7 @@ def load_language(lang_dir: Path) -> Language:
         file_label=file_label,
         file_href=file_href,
         run_markdown=run_match.group(1).strip(),
+        how_markdown=sections["How it works"],
         build_items=bullet_items(sections["What you can build"]),
         good_items=bullet_items(sections["Good to know"]),
         link_items=link_items,
@@ -212,6 +220,20 @@ def render_inline(text: str) -> str:
 def plain_text(markdown: str) -> str:
     text = LINK_RE.sub(lambda m: m.group(1), markdown)
     return text.replace("**", "").replace("`", "")
+
+
+def how_it_works_html(lang: Language) -> str:
+    """Render the README's "How it works": paragraphs and "- " bullet lists."""
+    parts = []
+    for block in re.split(r"\n\s*\n", lang.how_markdown.strip()):
+        lines = [line.strip() for line in block.splitlines() if line.strip()]
+        if lines and all(line.startswith("- ") for line in lines):
+            parts.append(render_list(bullet_items(block), "feature-list how-list"))
+        elif lines:
+            parts.append(f"<p>{render_inline(' '.join(lines))}</p>")
+    if not parts:
+        raise ValueError(f"{lang.slug}/README.md: \"How it works\" is empty")
+    return "\n  ".join(parts)
 
 
 def render_list(items: list[str], css_class: str) -> str:
@@ -525,6 +547,7 @@ def build() -> int:
             run_html=render_inline(lang.run_markdown),
             run_copy_html=run_copy_button(lang.run_markdown),
             output_html=output_html(lang.slug),
+            how_html=how_it_works_html(lang),
             build_html=render_list(lang.build_items, "feature-list"),
             good_html=render_list(lang.good_items, "feature-list"),
             links_html=render_list(lang.link_items, "link-list"),

@@ -10,6 +10,14 @@ Transcript show: 'Hello, World!'; cr.
 
 **File:** [`hello.st`](hello.st) · **Run:** `gst hello.st`
 
+## How it works
+
+- In Smalltalk everything happens by sending messages to objects. `Transcript` is the object that represents the output window or terminal.
+- `show: 'Hello, World!'` sends the `show:` message with the text as its argument.
+- The semicolon is a cascade: it sends another message, `cr` (a line break), to the same object, `Transcript`.
+- The full stop ends the statement.
+- `gst hello.st` runs the file with GNU Smalltalk.
+
 ## What you can build
 
 - **Object-oriented research & teaching** — pure OOP, live coding

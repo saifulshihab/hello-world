@@ -10,6 +10,13 @@ WScript.Echo "Hello, World!"
 
 **File:** [`hello.vbs`](hello.vbs) · **Run:** `cscript //nologo hello.vbs`
 
+## How it works
+
+- `WScript` is the object that Windows Script Host provides to every script. `Echo` writes its text out.
+- With `cscript` the text goes to the console. If you double-click the file, Windows runs it with `wscript` and shows the text in a message box instead.
+- `//nologo` hides the Windows Script Host banner that `cscript` would otherwise print first.
+- Microsoft has deprecated VBScript and plans to remove it from future Windows versions, so new scripts usually use PowerShell.
+
 ## What you can build
 
 - **Legacy Windows automation** — login scripts, admin tasks

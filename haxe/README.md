@@ -14,6 +14,13 @@ class Hello {
 
 **File:** [`Hello.hx`](Hello.hx) · **Run:** `haxe --run Hello`
 
+## How it works
+
+- All Haxe code lives in classes. The class name `Hello` has to match the file name, `Hello.hx`.
+- `static function main()` is the entry point.
+- `Sys.println` prints the text and a line break. The `Sys` class is available on targets with a system to talk to, such as the built-in interpreter, C++, Java or Python, but not in a web browser.
+- `haxe --run Hello` compiles the class and runs it straight away with Haxe's built-in interpreter.
+
 ## What you can build
 
 - **Cross-platform games** — Heaps.io, OpenFL, HaxeFlixel, HashLink

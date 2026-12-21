@@ -19,6 +19,14 @@ Markup language for structuring web content — not a programming language, but 
 
 **File:** [`hello.html`](hello.html) · **Run:** open in a browser
 
+## How it works
+
+- HTML is a markup language, not a programming language: it describes a document, and the browser draws it.
+- `<!DOCTYPE html>` tells the browser to use standards mode.
+- `<html lang="en">` is the root element. `lang` tells browsers and screen readers that the text is in English.
+- `<meta charset="UTF-8">` sets the text encoding, and `<title>` sets the text shown in the browser tab.
+- `<h1>` is the main heading, which is what you see on the page. Nothing is printed to a terminal.
+
 ## What you can build
 
 - **Web pages & web apps** — the document structure for every website

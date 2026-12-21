@@ -13,6 +13,14 @@ end program hello
 
 **File:** [`hello.f90`](hello.f90) · **Run:** `gfortran hello.f90 -o hello && ./hello`
 
+## How it works
+
+- `program hello` and `end program hello` mark the start and end of the main program.
+- `implicit none` turns off Fortran's oldest rule, which types undeclared variables by their first letter. With it, a misspelt variable name is a compile error.
+- `print '(a)', "Hello, World!"` prints the text using the format `(a)`, which means "write this character string as it is".
+- The shorter `print *, "Hello, World!"` uses list-directed output, which adds a space before the text. That is why this example spells out the format.
+- `gfortran hello.f90 -o hello` compiles it. The `.f90` extension tells the compiler to expect modern free-form source.
+
 ## What you can build
 
 - **Scientific & numerical computing** — simulations, linear algebra, physics

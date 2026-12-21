@@ -14,6 +14,13 @@ end.
 
 **File:** [`hello.pas`](hello.pas) · **Run:** `fpc hello.pas && ./hello`
 
+## How it works
+
+- `program Hello;` names the program.
+- `begin ... end.` holds the statements of the main program. The full stop after the last `end` marks the end of the whole program.
+- `WriteLn` writes its arguments followed by a line break. Pascal strings use single quotes.
+- `fpc hello.pas` compiles the file with Free Pascal into an executable called `hello`.
+
 ## What you can build
 
 - **Desktop apps** — Lazarus (Free Pascal), Delphi VCL/FMX

@@ -10,6 +10,12 @@ puts "Hello, World!"
 
 **File:** [`hello.cr`](hello.cr) · **Run:** `crystal run hello.cr`
 
+## How it works
+
+- Crystal looks like Ruby but is compiled and type-checked. Types are inferred, so short programs need no annotations.
+- `puts` prints the text and adds a line break.
+- `crystal run` compiles the file to native code and then runs it, so the first run takes a few seconds. `crystal build hello.cr` keeps the executable.
+
 ## What you can build
 
 - **Web apps & APIs** — Lucky, Kemal, Athena

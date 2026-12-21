@@ -12,6 +12,13 @@ void main() {
 
 **File:** [`hello.dart`](hello.dart) · **Run:** `dart run hello.dart`
 
+## How it works
+
+- Every Dart program starts at a top-level function called `main`.
+- `print` writes the text to the console with a line break.
+- Dart style prefers single quotes for strings, but double quotes work the same way.
+- `dart run hello.dart` runs the file on the Dart VM. `dart compile exe hello.dart` produces a standalone native executable.
+
 ## What you can build
 
 - **Cross-platform mobile apps** — Flutter (iOS, Android)

@@ -11,6 +11,13 @@ echo Hello, World!
 
 **File:** [`hello.bat`](hello.bat) · **Run:** `hello.bat`
 
+## How it works
+
+- `@echo off` stops `cmd.exe` from printing each command before running it. The `@` hides that first line too.
+- `echo Hello, World!` prints the rest of the line exactly as written. Quotes are not needed, and if you added them they would be printed as well.
+- Typing `hello.bat` (or just `hello`) in Command Prompt runs the file.
+- Batch files expect Windows line endings, so this repository stores `.bat` files with CRLF line endings.
+
 ## What you can build
 
 - **Windows task automation** — file copies, backups, cleanup scripts

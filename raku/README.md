@@ -10,6 +10,13 @@ say "Hello, World!";
 
 **File:** [`hello.raku`](hello.raku) · **Run:** `raku hello.raku`
 
+## How it works
+
+- `say` prints its argument followed by a line break.
+- Statements end with a semicolon. In Raku the semicolon on the last statement is optional.
+- Raku was called Perl 6 until 2019. It is a separate language from Perl 5 rather than a newer version of it.
+- `raku hello.raku` runs the file with the Rakudo compiler.
+
 ## What you can build
 
 - **Text processing & grammars** — regexes and full parsing grammars

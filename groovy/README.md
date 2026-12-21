@@ -10,6 +10,13 @@ println "Hello, World!"
 
 **File:** [`hello.groovy`](hello.groovy) · **Run:** `groovy hello.groovy`
 
+## How it works
+
+- Groovy runs on the Java Virtual Machine, but a script needs no class or `main` method.
+- `println` is available everywhere in Groovy and prints the text with a line break.
+- Parentheses are optional for a call with arguments, so this is the same as `println("Hello, World!")`.
+- `groovy hello.groovy` compiles the script to JVM bytecode in memory and runs it.
+
 ## What you can build
 
 - **Build automation** — Gradle build scripts

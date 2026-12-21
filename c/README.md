@@ -15,6 +15,14 @@ int main(void) {
 
 **File:** [`hello.c`](hello.c) · **Run:** `gcc hello.c -o hello && ./hello`
 
+## How it works
+
+- `#include <stdio.h>` brings in the declarations for the standard input/output functions, including `puts`.
+- `int main(void)` is where every C program starts. `void` means it takes no command-line arguments.
+- `puts` writes the string and adds a line break. `printf("Hello, World!\n")` does the same with the line break written out.
+- `return 0;` gives the operating system an exit status of 0, meaning success.
+- `gcc hello.c -o hello` compiles and links the file into an executable called `hello`.
+
 ## What you can build
 
 - **Operating systems & kernels** — Linux, Windows, macOS core

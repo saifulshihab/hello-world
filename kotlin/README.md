@@ -12,6 +12,12 @@ fun main() {
 
 **File:** [`hello.kt`](hello.kt) · **Run:** `kotlin hello.kt`
 
+## How it works
+
+- `fun main()` declares the entry point. Kotlin allows functions at the top level of a file, so no class is needed.
+- `println` prints the text and a line break. It comes from the standard library, which every Kotlin file imports by default.
+- Kotlin compiles to Java Virtual Machine bytecode. To build a standalone file, run `kotlinc hello.kt -include-runtime -d hello.jar`, then `java -jar hello.jar`.
+
 ## What you can build
 
 - **Android apps** — the official Android language (Jetpack Compose)

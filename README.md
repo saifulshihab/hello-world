@@ -86,7 +86,7 @@ Each language lives in its own folder with a single, dependency-free example tha
 │   ├── assets/            # CSS, JS, favicon, and language logos (icons/CREDITS.md)
 │   └── templates/         # HTML templates
 └── <language>/
-    ├── README.md      # what you can build, toolchain, links
+    ├── README.md      # how it works, what you can build, toolchain, links
     └── hello.<ext>    # the "Hello, World!" example
 ```
 

@@ -10,6 +10,12 @@ Modern Lisp on the JVM emphasizing immutability, functional programming, and con
 
 **File:** [`hello.clj`](hello.clj) · **Run:** `clojure hello.clj`
 
+## How it works
+
+- Clojure code is written as lists. The first item in the parentheses is the function to call and the rest are its arguments.
+- `println` prints its arguments separated by spaces and ends with a line break.
+- `clojure hello.clj` runs the file on the Java Virtual Machine. Starting the JVM takes a moment, so even this short script is not instant.
+
 ## What you can build
 
 - **Backend services & APIs** — Ring, Compojure, Pedestal

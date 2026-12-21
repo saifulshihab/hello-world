@@ -10,6 +10,12 @@ console.log("Hello, World!");
 
 **File:** [`hello.js`](hello.js) · **Run:** `node hello.js`
 
+## How it works
+
+- `console.log` writes its arguments followed by a line break. In Node.js that goes to the terminal; in a browser it goes to the developer tools console.
+- The semicolon is optional because JavaScript inserts one at the end of the line, but many style guides keep it.
+- `node hello.js` runs the file with Node.js, outside any browser.
+
 ## What you can build
 
 - **Web front-ends** — React, Vue, Svelte, Angular

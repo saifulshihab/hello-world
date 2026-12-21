@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 REQUIRED_HEADINGS = (
     "## Hello, World!",
+    "## How it works",
     "## What you can build",
     "## Good to know",
     "## Links",

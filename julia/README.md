@@ -10,6 +10,12 @@ println("Hello, World!")
 
 **File:** [`hello.jl`](hello.jl) · **Run:** `julia hello.jl`
 
+## How it works
+
+- `println` prints its arguments followed by a line break. `print` does the same without the line break.
+- Julia compiles each function to native code the first time it runs, so a script spends a moment starting up and then runs fast.
+- `julia hello.jl` runs the file. Running `julia` alone opens the interactive prompt, where you can type the same line.
+
 ## What you can build
 
 - **Scientific computing & simulations** — physics, biology, climate

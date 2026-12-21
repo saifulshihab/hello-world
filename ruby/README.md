@@ -10,6 +10,13 @@ puts "Hello, World!"
 
 **File:** [`hello.rb`](hello.rb) · **Run:** `ruby hello.rb`
 
+## How it works
+
+- `puts` (short for "put string") writes the text and adds a line break unless the text already ends with one.
+- Ruby makes parentheses optional in method calls, so `puts("Hello, World!")` is the same.
+- `print` writes the text without the line break.
+- `ruby hello.rb` runs the file.
+
 ## What you can build
 
 - **Web apps** — Ruby on Rails, Sinatra
