@@ -5,7 +5,7 @@ Stack-based, extensible language used in embedded systems and famously in spacef
 ## Hello, World!
 
 ```forth
-." Hello, World!" CR
+.( Hello, World!) CR bye
 ```
 
 **File:** [`hello.fs`](hello.fs) · **Run:** `gforth hello.fs`

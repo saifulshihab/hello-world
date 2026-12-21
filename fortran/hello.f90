@@ -1,4 +1,4 @@
 program hello
     implicit none
-    print *, "Hello, World!"
+    print '(a)', "Hello, World!"
 end program hello

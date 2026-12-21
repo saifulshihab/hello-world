@@ -5,7 +5,7 @@ Esoteric language with eight single-character commands and a tape of byte cells;
 ## Hello, World!
 
 ```brainfuck
-++++++++[>++++[>++>+++>+++>+<<<<-]>+>+>->>+[<]<-]>>.>---.+++++++..+++.>>.<-.<.+++.------.--------.>>+.>++.
+++++++++++[>+++++++>++++++++++>+++>+<<<<-]>++.>+.+++++++..+++.>++++++++++++++.------------.<<+++++++++++++++.>.+++.------.--------.>+.>.
 ```
 
 **File:** [`hello.bf`](hello.bf) · **Run:** run with any Brainfuck interpreter

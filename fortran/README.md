@@ -7,7 +7,7 @@ Oldest high-level programming language still in wide use (1957), built for numer
 ```fortran
 program hello
     implicit none
-    print *, "Hello, World!"
+    print '(a)', "Hello, World!"
 end program hello
 ```
 
