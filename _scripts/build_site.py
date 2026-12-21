@@ -31,7 +31,7 @@ REPO_URL = "https://github.com/saifulshihab/hello-world"
 AUTHOR_NAME = "Saiful Islam (Shihab)"
 AUTHOR_URL = "https://github.com/saifulshihab"
 # Paste the content value of Google Search Console's HTML-tag verification here.
-GOOGLE_SITE_VERIFICATION = ""
+GOOGLE_SITE_VERIFICATION = "Fc5pCpw9O9Ffy56dcrdTBPeZe6Exzbdv5cvybD1rFH4"
 OG_IMAGE = "assets/og-image.png"  # 1200x630 social preview, relative to SITE_URL
 REQUIRED_SECTIONS = (
     "Hello, World!",
