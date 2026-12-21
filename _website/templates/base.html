@@ -5,9 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${title}</title>
   <meta name="description" content="${description}">
+${head_meta}
+  <meta property="og:site_name" content="${site_name}">
+  <meta property="og:type" content="${og_type}">
+  <meta property="og:title" content="${title}">
+  <meta property="og:description" content="${description}">
+  <meta property="og:image" content="${og_image}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hello, World! in ${count} programming languages">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0e0c" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="${root}/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="${root}/assets/pygments.css">
-  <link rel="stylesheet" href="${root}/assets/style.css">
+  <link rel="apple-touch-icon" href="${root}/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="${root}/assets/${css_file}">
   <script>
     (function () {
       try {
@@ -23,7 +35,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="${home}">
+      <a class="brand" href="${home}" aria-label="${site_name}, all languages">
         <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
         <span class="brand-name">Hello World in Every Language</span>
       </a>
@@ -45,6 +57,7 @@
       <p class="footer-note">Language logos come from Devicon and Simple Icons and are trademarks of their owners. <a href="${repo_url}/blob/main/_website/assets/icons/CREDITS.md" target="_blank" rel="noopener">Icon credits</a></p>
     </div>
   </footer>
-  <script src="${root}/assets/app.js" defer></script>
+  <script src="${root}/assets/${js_file}" defer></script>
+${json_ld}
 </body>
 </html>

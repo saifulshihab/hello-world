@@ -466,6 +466,10 @@ h1 {
   height: 20px;
 }
 
+.lang-icon-letters::before {
+  content: attr(data-letters);
+}
+
 .lang-icon-letters {
   font-size: 0.7rem;
   font-weight: 800;
@@ -481,6 +485,11 @@ h1 {
 
 .language-title > span:last-child {
   min-width: 0;
+}
+
+.title-prefix {
+  color: var(--text-muted);
+  font-weight: 600;
 }
 
 .language-title .lang-icon {
@@ -584,7 +593,7 @@ h1 {
 }
 
 .language-header h1 {
-  font-size: clamp(2rem, 5vw, 3rem);
+  font-size: clamp(1.6rem, 5vw, 3rem);
   letter-spacing: -0.03em;
 }
 
@@ -779,6 +788,13 @@ h1 {
   border-radius: 50%;
   background: var(--text-muted);
   opacity: 0.6;
+}
+
+.feature-list a,
+.lede a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
 }
 
 .feature-list strong {
