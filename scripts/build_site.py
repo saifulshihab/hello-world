@@ -151,10 +151,13 @@ def render_inline(text: str) -> str:
         placeholders.append(f"<code>{match.group(1)}</code>")
         return f"\x00{len(placeholders) - 1}\x00"
 
+    def render_link(match: re.Match) -> str:
+        # The text is already escaped except for quotes, which matter in href.
+        href = match.group(2).replace('"', "&quot;")
+        return f'<a href="{href}">{match.group(1)}</a>'
+
     escaped = CODE_SPAN_RE.sub(stash_code, escaped)
-    escaped = LINK_RE.sub(
-        lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', escaped
-    )
+    escaped = LINK_RE.sub(render_link, escaped)
     escaped = BOLD_RE.sub(r"<strong>\1</strong>", escaped)
     for index, code in enumerate(placeholders):
         escaped = escaped.replace(f"\x00{index}\x00", code)
@@ -171,6 +174,18 @@ def render_list(items: list[str], css_class: str) -> str:
         return ""
     rendered = "\n".join(f"    <li>{render_inline(item)}</li>" for item in items)
     return f'<ul class="{css_class}">\n{rendered}\n  </ul>'
+
+
+def run_copy_button(run_markdown: str) -> str:
+    """Copy button for the first command in the run line, if it has one."""
+    match = CODE_SPAN_RE.search(run_markdown)
+    if not match:
+        return ""
+    command = html.escape(match.group(1), quote=True)
+    return (
+        f'<button class="copy-btn" type="button" data-copy-text="{command}">'
+        "Copy</button>"
+    )
 
 
 def highlight_code(code: str, tag: str) -> str:
@@ -328,6 +343,7 @@ def build() -> int:
             slug=lang.slug,
             code_html=highlight_code(lang.code, lang.code_tag),
             run_html=render_inline(lang.run_markdown),
+            run_copy_html=run_copy_button(lang.run_markdown),
             build_html=render_list(lang.build_items, "feature-list"),
             good_html=render_list(lang.good_items, "feature-list"),
             links_html=render_list(lang.link_items, "link-list"),

@@ -119,14 +119,15 @@
       return;
     }
 
-    var scope = btn.closest(".panel") || document;
-    var selector = btn.getAttribute("data-copy") === "run" ? ".run-cmd" : "pre code";
-    var source = scope.querySelector(selector);
-    if (!source) {
-      return;
+    var text = btn.getAttribute("data-copy-text");
+    if (text === null) {
+      var scope = btn.closest(".panel") || document;
+      var source = scope.querySelector("pre code");
+      if (!source) {
+        return;
+      }
+      text = source.innerText || source.textContent || "";
     }
-
-    var text = source.innerText || source.textContent || "";
     var original = btn.getAttribute("data-label") || btn.textContent;
     btn.setAttribute("data-label", original);
 
