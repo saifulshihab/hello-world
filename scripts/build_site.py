@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 WEBSITE_DIR = ROOT / "_website"
 TEMPLATES_DIR = WEBSITE_DIR / "templates"
 ASSETS_DIR = WEBSITE_DIR / "assets"
+ICONS_DIR = ASSETS_DIR / "icons"  # <slug>.svg logos; see icons/CREDITS.md
 OUTPUT_DIR = ROOT / "_site"
 
 REPO_URL = "https://github.com/saifulshihab/hello-world"
@@ -39,6 +40,32 @@ RUN_RE = re.compile(r"\*\*Run:\*\*\s*(.+)")
 CODE_SPAN_RE = re.compile(r"`([^`]+)`")
 LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 BOLD_RE = re.compile(r"\*\*([^*]+)\*\*")
+CARD_CODE_LINES = 8  # longer snippets fade out on the index cards
+
+# Logos that are black or navy; dark mode inverts them so they stay visible.
+DARK_LOGOS = {"awk", "bash", "coffeescript", "crystal", "haskell", "lua", "rust", "solidity"}
+
+# Letters for languages without a logo in ICONS_DIR (default: first two).
+ICON_LETTERS = {
+    "ada": "Ada",  # these logos are lettering, unreadable at icon size
+    "applescript": "AS",
+    "assembly-x86-64": "asm",
+    "batch": "bat",
+    "brainfuck": "bf",
+    "cobol": "CBL",
+    "common-lisp": "CL",
+    "forth": "Fth",
+    "groovy": "Gr",
+    "mojo": "Mo",
+    "objective-c": "OC",
+    "pascal": "Pas",
+    "raku": "Ra",
+    "scheme": "Scm",
+    "smalltalk": "St",
+    "sql": "SQL",
+    "tcl": "Tcl",
+    "vbscript": "VBS",
+}
 
 
 @dataclass
@@ -176,6 +203,23 @@ def render_list(items: list[str], css_class: str) -> str:
     return f'<ul class="{css_class}">\n{rendered}\n  </ul>'
 
 
+def icon_html(slug: str, name: str, root: str) -> str:
+    """The language's logo in its own colours, or a letter tile when it has none."""
+    if (ICONS_DIR / f"{slug}.svg").is_file():
+        # Linked rather than inlined: logos reuse gradient ids that would clash.
+        css_class = "lang-icon lang-icon-dark-logo" if slug in DARK_LOGOS else "lang-icon"
+        return (
+            f'<span class="{css_class}">'
+            f'<img src="{root}/assets/icons/{slug}.svg" alt="" width="20" height="20" '
+            'loading="lazy" decoding="async"></span>'
+        )
+    letters = ICON_LETTERS.get(slug, name[:2])
+    return (
+        '<span class="lang-icon lang-icon-letters" aria-hidden="true">'
+        f"{html.escape(letters)}</span>"
+    )
+
+
 def run_copy_button(run_markdown: str) -> str:
     """Copy button for the first command in the run line, if it has one."""
     match = CODE_SPAN_RE.search(run_markdown)
@@ -183,8 +227,8 @@ def run_copy_button(run_markdown: str) -> str:
         return ""
     command = html.escape(match.group(1), quote=True)
     return (
-        f'<button class="copy-btn" type="button" data-copy-text="{command}">'
-        "Copy</button>"
+        f'<button class="copy-btn" type="button" data-copy-text="{command}" '
+        'aria-label="Copy run command">Copy</button>'
     )
 
 
@@ -284,23 +328,25 @@ def build() -> int:
                 lang.file_label,
             ]
         ).lower()
+        code_class = "code-block card-code"
+        if len(lang.code.splitlines()) > CARD_CODE_LINES:
+            code_class += " is-clipped"
         cards.append(
             f'<li class="card" data-search="{html.escape(search_text, quote=True)}">\n'
-            f'      <a class="card-link" href="./{lang.slug}/">\n'
-            '        <span class="card-head">\n'
-            f'          <h2 class="card-title">{html.escape(lang.name)}</h2>\n'
-            '          <span class="card-arrow" aria-hidden="true">→</span>\n'
-            "        </span>\n"
-            f'        <p class="card-desc">{html.escape(lang.intro)}</p>\n'
+            '      <div class="card-head">\n'
+            '        <h2 class="card-title">'
+            f'{icon_html(lang.slug, lang.name, ".")}'
+            f'<a class="card-link" href="./{lang.slug}/">{html.escape(lang.name)}</a></h2>\n'
             f'        <span class="card-file">{html.escape(lang.file_label)}</span>\n'
-            "      </a>\n"
+            "      </div>\n"
+            f'      <pre class="{code_class}"><code>'
+            f"{highlight_code(lang.code, lang.code_tag)}</code></pre>\n"
             "    </li>"
         )
 
     index_content = index_tpl.substitute(
         count=count,
         cards="\n    ".join(cards),
-        repo_url=REPO_URL,
     )
     write_page(
         OUTPUT_DIR / "index.html",
@@ -335,11 +381,10 @@ def build() -> int:
         content = language_tpl.substitute(
             home="../",
             name=html.escape(lang.name),
-            index=i + 1,
-            count=count,
+            icon_html=icon_html(lang.slug, lang.name, ".."),
             intro=html.escape(lang.intro),
+            file_label=html.escape(lang.file_label),
             source_url=f"{REPO_URL}/blob/main/{lang.slug}/{lang.file_href}",
-            repo_url=REPO_URL,
             slug=lang.slug,
             code_html=highlight_code(lang.code, lang.code_tag),
             run_html=render_inline(lang.run_markdown),
@@ -363,7 +408,6 @@ def build() -> int:
     not_found_content = not_found_tpl.substitute(
         count=count,
         home=f"{SITE_BASE}/",
-        repo_url=REPO_URL,
     )
     write_page(
         OUTPUT_DIR / "404.html",

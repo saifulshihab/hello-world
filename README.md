@@ -83,7 +83,7 @@ Each language lives in its own folder with a single, dependency-free example tha
 │   ├── build_site.py      # generates the GitHub Pages site into _site/
 │   └── check_readmes.py   # validates README structure and links
 ├── _website/
-│   ├── assets/            # CSS, JS, favicon for the site
+│   ├── assets/            # CSS, JS, favicon, and language logos (icons/CREDITS.md)
 │   └── templates/         # HTML templates
 └── <language>/
     ├── README.md      # what you can build, toolchain, links

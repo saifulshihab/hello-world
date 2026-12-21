@@ -6,19 +6,18 @@
 
 <article class="language">
   <header class="language-header">
-    <p class="eyebrow">Language ${index} of ${count}</p>
-    <h1>${name}</h1>
+    <h1 class="language-title">${icon_html}<span>${name}</span></h1>
     <p class="lede">${intro}</p>
-    <div class="hero-actions">
-      <a class="button button-primary" href="${source_url}" target="_blank" rel="noopener">View source <span aria-hidden="true">↗</span></a>
-      <a class="button" href="${repo_url}" target="_blank" rel="noopener">Repository <span aria-hidden="true">↗</span></a>
-    </div>
   </header>
 
-  <section class="panel code-panel">
+  <section class="panel code-panel" aria-labelledby="hello-heading">
     <div class="panel-head">
-      <h2>Hello, World!</h2>
-      <button class="copy-btn" type="button" data-copy="code">Copy</button>
+      <h2 id="hello-heading" class="visually-hidden">Hello, World!</h2>
+      <span class="file-name">${file_label}</span>
+      <div class="panel-actions">
+        <a class="source-link" href="${source_url}" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+        <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+      </div>
     </div>
     <pre class="code-block"><code class="language-${slug}">${code_html}</code></pre>
     <div class="run-row">
