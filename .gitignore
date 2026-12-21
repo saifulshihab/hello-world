@@ -18,3 +18,17 @@ __pycache__/
 node_modules/
 target/
 _site/
+
+# Outputs from the language run commands
+hello
+*.ali
+*.beam
+*.hi
+*.dyn_hi
+*.dyn_o
+typescript/hello.js
+.scala-build/
+.bsp/
+.zig-cache/
+zig-cache/
+zig-out/
