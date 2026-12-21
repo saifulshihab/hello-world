@@ -27,13 +27,13 @@ jobs:
           python-version: "3.12"
 
       - name: Validate READMEs
-        run: python scripts/check_readmes.py
+        run: python _scripts/check_readmes.py
 
       - name: Install Pygments
         run: pip install pygments
 
       - name: Build site
-        run: python scripts/build_site.py
+        run: python _scripts/build_site.py
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

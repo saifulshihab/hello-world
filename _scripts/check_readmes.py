@@ -8,7 +8,6 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-NON_LANGUAGE_DIRS = {"scripts", "_website"}
 REQUIRED_HEADINGS = (
     "## Hello, World!",
     "## What you can build",
@@ -27,8 +26,7 @@ def language_dirs() -> list[Path]:
         p
         for p in ROOT.iterdir()
         if p.is_dir()
-        and not p.name.startswith((".", "_"))
-        and p.name not in NON_LANGUAGE_DIRS
+        and not p.name.startswith((".", "_"))  # skips _scripts, _website, _site
     )
 
 

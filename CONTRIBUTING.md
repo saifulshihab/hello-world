@@ -14,7 +14,7 @@ Thanks for helping grow the collection!
 4. Use only the standard library or built-ins — no package manifests or third-party dependencies.
 5. Print or log `Hello, World!` exactly, including capitalization, comma, and exclamation mark. One trailing newline is expected.
 6. Add a row to the table in `README.md` with the language name linking to `<language>/README.md`, the source file link, and a copy-pasteable run command.
-7. Run `python scripts/check_readmes.py` to validate the README structure and links.
+7. Run `python _scripts/check_readmes.py` to validate the README structure and links.
 8. Verify the example runs with a recent version of the toolchain before opening a pull request.
 
 ## Improving an existing example

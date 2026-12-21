@@ -22,7 +22,6 @@ REPO_URL = "https://github.com/saifulshihab/hello-world"
 AUTHOR_NAME = "Saiful Islam (Shihab)"
 AUTHOR_URL = "https://github.com/saifulshihab"
 SITE_BASE = "/hello-world"  # GitHub Pages project path (change if the repo is renamed)
-NON_LANGUAGE_DIRS = {"scripts", "_website"}
 REQUIRED_SECTIONS = ("Hello, World!", "What you can build", "Good to know", "Links")
 
 # Map README code-fence tags to Pygments lexer aliases where they differ.
@@ -270,8 +269,7 @@ def language_dirs() -> list[Path]:
             p
             for p in ROOT.iterdir()
             if p.is_dir()
-            and not p.name.startswith((".", "_"))
-            and p.name not in NON_LANGUAGE_DIRS
+            and not p.name.startswith((".", "_"))  # skips _scripts, _website, _site
         ),
         key=lambda p: p.name,
     )
